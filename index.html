@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Versie 1.1 (Sinterklaas-thema) - 2026-12-05 13:00 -->
+<!-- Versie 1.2 (Sinterklaas pakjesavond, opdrachten) - 2026-12-05 10:31 -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b30f2a">
-<title>Sinterklaas heeft een filmpje!</title>
+<title>Pakjesavond opdrachten</title>
 <style>
   :root {
     --rood: #c8102e;
@@ -28,10 +28,7 @@
 
   /* strooiende pepernoten en cadeautjes */
   .strooi { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-  .strooi span {
-    position: absolute; top: -60px;
-    animation: vallen linear infinite;
-  }
+  .strooi span { position: absolute; top: -60px; animation: vallen linear infinite; }
   .strooi .noot {
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #c98a3d 0%, #8a5217 60%, #5e340c 100%);
@@ -43,21 +40,39 @@
   }
 
   /* mijter */
-  .mijter { width: clamp(70px, 22vw, 110px); animation: wiebel 2.4s ease-in-out infinite; transform-origin: 50% 100%; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
+  .mijter { width: clamp(60px, 18vw, 96px); animation: wiebel 2.4s ease-in-out infinite; transform-origin: 50% 100%; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
   @keyframes wiebel {
     0%, 100% { transform: rotate(-4deg); }
     50%      { transform: rotate(4deg); }
   }
 
+  /* opdracht-kop */
+  .kop { display: flex; flex-direction: column; align-items: center; gap: 1vh; position: relative; }
+  .kop.pop { animation: pop .6s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes pop {
+    0%   { transform: scale(.5); opacity: 0; }
+    100% { transform: scale(1);  opacity: 1; }
+  }
   h1 {
-    margin: 0; font-size: clamp(1.9rem, 8.5vw, 3.2rem); line-height: 1.1;
+    margin: 0; font-size: clamp(2.2rem, 11vw, 3.8rem); line-height: 1.05;
     color: var(--goud);
     text-shadow: 0 3px 0 var(--rood-donker), 0 6px 10px rgba(0,0,0,.3);
-    position: relative;
   }
+  .tekst { margin: 0; font-size: clamp(1.25rem, 5.6vw, 1.8rem); font-weight: bold; text-shadow: 0 2px 0 var(--rood-donker); max-width: 22em; }
+
+  /* voortgang */
+  .stappen { display: flex; gap: 12px; justify-content: center; position: relative; }
+  .stap {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: bold; font-size: 1.2rem; border: 4px solid var(--room);
+    background: rgba(0,0,0,.25); color: var(--room);
+  }
+  .stap.klaar { background: var(--goud); color: var(--rood-donker); border-color: var(--room); }
+  .stap.nu { background: var(--room); color: var(--rood); animation: stap-puls 1s ease-in-out infinite; }
+  @keyframes stap-puls { 50% { transform: scale(1.18); } }
 
   /* de grote knop */
-  .knopwrap { position: relative; width: min(60vw, 280px); aspect-ratio: 1; margin-top: 1vh; }
+  .knopwrap { position: relative; width: min(56vw, 260px); aspect-ratio: 1; margin-top: 1vh; }
   .ring {
     position: absolute; inset: 0; border-radius: 50%;
     border: 6px solid var(--goud); opacity: 0;
@@ -76,12 +91,13 @@
     display: flex; align-items: center; justify-content: center;
     animation: stuiter 1.3s ease-in-out infinite;
   }
-  #startknop::before { /* play-driehoek */
-    content: ""; display: block; margin-left: 9%;
+  .icoon { display: block; line-height: 1; font-size: clamp(4rem, 20vmin, 6.5rem); filter: drop-shadow(0 4px 0 rgba(0,0,0,.2)); }
+  .icoon.speel { font-size: 0; margin-left: 9%; }
+  .icoon.speel::before {
+    content: ""; display: block;
     border-style: solid;
-    border-width: min(14vmin, 62px) 0 min(14vmin, 62px) min(22vmin, 98px);
+    border-width: min(13vmin, 58px) 0 min(13vmin, 58px) min(21vmin, 92px);
     border-color: transparent transparent transparent var(--rood);
-    filter: drop-shadow(0 4px 0 rgba(0,0,0,.2));
   }
   @keyframes stuiter {
     0%, 100% { transform: translateY(0) scale(1); }
@@ -93,22 +109,34 @@
   }
 
   /* wijzende vinger */
-  .wijzer { font-size: clamp(2.6rem, 13vw, 4rem); animation: wijs .8s ease-in-out infinite; }
+  .wijzer { font-size: clamp(2.4rem, 12vw, 3.6rem); animation: wijs .8s ease-in-out infinite; }
   @keyframes wijs {
     0%, 100% { transform: translateY(0); }
     50%      { transform: translateY(-16px); }
   }
-  .hint { margin: 0; font-size: clamp(1.35rem, 6.2vw, 2rem); font-weight: bold; text-shadow: 0 3px 0 var(--rood-donker); }
 
-  /* video-scherm */
+  /* eindscherm */
+  #eind { display: none; flex-direction: column; align-items: center; gap: 2.5vh; position: relative; }
+  #eind .groot { font-size: clamp(4rem, 22vw, 7rem); animation: stuiter 1.3s ease-in-out infinite; }
+  #opnieuw {
+    font: inherit; font-size: 1.1rem; font-weight: bold; color: var(--rood-donker);
+    background: var(--goud); border: 4px solid #fff; border-radius: 999px;
+    padding: 10px 22px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.4);
+  }
+  body.klaar-modus #opdracht { display: none; }
+  body.klaar-modus #eind { display: flex; }
+
+  /* media-scherm (video of afbeelding) */
   #speler {
     position: fixed; inset: 0; background: #000; z-index: 50;
     display: none; align-items: center; justify-content: center;
   }
   #speler.open { display: flex; }
-  #speler video { width: 100%; max-height: 100%; background: #000; }
+  #speler video, #speler img { width: 100%; max-height: 100%; background: #000; object-fit: contain; display: none; }
+  #speler.is-video video { display: block; }
+  #speler.is-image img { display: block; height: 100%; }
   #terug {
-    position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; z-index: 2;
+    position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 2;
     font: inherit; font-size: 1.3rem; font-weight: bold; color: var(--rood-donker);
     background: var(--goud); border: 4px solid #fff; border-radius: 999px;
     padding: 10px 22px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.4);
@@ -124,15 +152,13 @@
     width: 18px; height: 18px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #c98a3d 0%, #8a5217 60%, #5e340c 100%);
   }
-  @keyframes boem {
-    to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
-  }
+  @keyframes boem { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
 
-  .versie { position: fixed; bottom: 4px; right: 8px; font: 10px system-ui, sans-serif; opacity: .4; }
+  .versie { position: fixed; bottom: 4px; right: 8px; font: 10px system-ui, sans-serif; opacity: .4; padding: 6px; }
 
   @media (prefers-reduced-motion: reduce) {
     .strooi, .ring { display: none; }
-    .mijter, #startknop, .wijzer { animation: none; }
+    .mijter, #startknop, .wijzer, .stap.nu, #eind .groot, .kop.pop { animation: none; }
   }
 </style>
 </head>
@@ -148,42 +174,67 @@
   <rect x="40" y="48" width="40" height="10" rx="3" fill="#ffcf33"/>
 </svg>
 
-<h1>Sinterklaas heeft een filmpje voor je!</h1>
-
-<div class="knopwrap">
-  <div class="ring"></div>
-  <div class="ring"></div>
-  <button id="startknop" type="button" aria-label="Start de video"></button>
+<!-- scherm met de huidige opdracht -->
+<div id="opdracht" style="display:flex;flex-direction:column;align-items:center;gap:2vh;">
+  <div class="stappen" id="stappen" aria-hidden="true"></div>
+  <div class="kop" id="kop">
+    <h1 id="titel"></h1>
+    <p class="tekst" id="tekst"></p>
+  </div>
+  <div class="knopwrap">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <button id="startknop" type="button" aria-label="Start de opdracht"><span class="icoon" id="icoon"></span></button>
+  </div>
+  <div class="wijzer" aria-hidden="true">👆</div>
 </div>
 
-<div class="wijzer" aria-hidden="true">👆</div>
-<p class="hint">Druk op de gouden knop!</p>
+<!-- eindscherm -->
+<div id="eind">
+  <div class="groot" aria-hidden="true">🎉</div>
+  <h1>Gefeliciteerd!</h1>
+  <p class="tekst">Je hebt alle opdrachten gedaan!</p>
+  <button id="opnieuw" type="button">Opnieuw beginnen</button>
+</div>
 
 <div id="speler">
-  <button id="terug" type="button">⬅ Terug</button>
+  <button id="terug" type="button">Verder ➜</button>
   <video id="film" controls playsinline preload="metadata"></video>
-  <div id="fout">Oeps! De video is niet gevonden. 😢</div>
+  <img id="plaatje" alt="">
+  <div id="fout">Oeps! Het bestand is niet gevonden. 😢</div>
 </div>
 
 <div class="versie" id="versie"></div>
 
 <script>
   // ====== Instellingen ======
-  const VERSIE = "1.1";
-  const TIJDSTEMPEL = "2026-12-05 13:00";
-  const VIDEO_BESTAND = "video.mp4";   // zet je video in dezelfde map als index.html
+  const VERSIE = "1.2";
+  const TIJDSTEMPEL = "2026-12-05 10:31";
+
+  // Zet de bestanden in dezelfde map als index.html.
+  // type: "video" of "image". Voor opdracht 3 kun je ook een video nemen:
+  //   { type: "video", bestand: "video3.mp4" }
+  const OPDRACHTEN = [
+    { titel: "Opdracht 1", tekst: "Druk op de gouden knop!",            type: "video", bestand: "video1.mp4" },
+    { titel: "Opdracht 2", tekst: "Druk op de knop en kijk wat je ziet!", type: "image", bestand: "image1.jpg" },
+    { titel: "Opdracht 3", tekst: "Nog één keer op de knop drukken!",   type: "image", bestand: "image3.jpg" }
+  ];
   // ==========================
 
   document.getElementById("versie").textContent = "v" + VERSIE + " · " + TIJDSTEMPEL;
 
-  const knop = document.getElementById("startknop");
-  const speler = document.getElementById("speler");
-  const film = document.getElementById("film");
-  const fout = document.getElementById("fout");
-  const terug = document.getElementById("terug");
+  const el = id => document.getElementById(id);
+  const knop = el("startknop"), speler = el("speler"), film = el("film"), plaatje = el("plaatje");
+  const fout = el("fout"), terug = el("terug"), kop = el("kop"), icoon = el("icoon");
 
-  // strooiende pepernoten, cadeautjes, sterren en paardjes
-  const strooi = document.getElementById("strooi");
+  // ----- voortgang bewaren (blijft staan als de pagina herlaadt) -----
+  const OPSLAG = "pakjesavond_stap";
+  let stap = 0;
+  try { stap = Math.min(parseInt(localStorage.getItem(OPSLAG), 10) || 0, OPDRACHTEN.length); } catch (e) {}
+  function bewaar() { try { localStorage.setItem(OPSLAG, String(stap)); } catch (e) {} }
+
+  // ----- strooiende pepernoten e.d. -----
+  const strooi = el("strooi");
   const emojis = ["🎁", "⭐", "🐴", "🎁", "✨", "🎶"];
   for (let i = 0; i < 26; i++) {
     const s = document.createElement("span");
@@ -201,9 +252,9 @@
     strooi.appendChild(s);
   }
 
-  function confetti() {
+  function confetti(aantal) {
     const items = ["🎁", "⭐", "noot", "✨", "noot", "🎶"];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < (aantal || 20); i++) {
       const c = document.createElement("span");
       c.className = "confetti";
       const soort = items[i % items.length];
@@ -218,26 +269,96 @@
     }
   }
 
+  // ----- scherm opbouwen voor de huidige opdracht -----
+  function toon(metPop) {
+    document.body.classList.toggle("klaar-modus", stap >= OPDRACHTEN.length);
+    if (stap >= OPDRACHTEN.length) { confetti(30); return; }
+
+    const o = OPDRACHTEN[stap];
+    el("titel").textContent = o.titel;
+    el("tekst").textContent = o.tekst;
+
+    if (o.type === "video") { icoon.className = "icoon speel"; icoon.textContent = "▶"; }
+    else                    { icoon.className = "icoon";       icoon.textContent = "🎁"; }
+
+    const rij = el("stappen");
+    rij.innerHTML = "";
+    OPDRACHTEN.forEach((_, i) => {
+      const d = document.createElement("span");
+      d.className = "stap" + (i < stap ? " klaar" : i === stap ? " nu" : "");
+      d.textContent = i < stap ? "✓" : String(i + 1);
+      rij.appendChild(d);
+    });
+
+    if (metPop) {
+      kop.classList.remove("pop"); void kop.offsetWidth; kop.classList.add("pop");
+    }
+  }
+
+  // ----- media openen en sluiten -----
+  let geladen = false;
+
   function start() {
+    const o = OPDRACHTEN[stap];
+    if (!o) return;
     confetti();
     fout.style.display = "none";
-    film.src = VIDEO_BESTAND;
+    geladen = false;
+    speler.classList.remove("is-video", "is-image");
+
+    if (o.type === "video") {
+      plaatje.removeAttribute("src");
+      film.src = o.bestand;
+      speler.classList.add("is-video");
+    } else {
+      film.removeAttribute("src");
+      plaatje.src = o.bestand;
+      speler.classList.add("is-image");
+    }
+
     setTimeout(() => {
       speler.classList.add("open");
-      const p = film.play();
-      if (p && p.catch) p.catch(() => { /* kind kan zelf op play drukken */ });
+      if (o.type === "video") {
+        const p = film.play();
+        if (p && p.catch) p.catch(() => { /* kind kan zelf op play drukken */ });
+      }
     }, 500);
   }
 
-  function stop() {
+  function sluit() {
     film.pause();
     speler.classList.remove("open");
+    // alleen naar de volgende opdracht als het bestand echt getoond is
+    if (geladen) {
+      geladen = false;
+      stap++;
+      bewaar();
+      toon(true);
+    }
   }
 
-  knop.addEventListener("click", start);
-  terug.addEventListener("click", stop);
-  film.addEventListener("ended", stop);
+  film.addEventListener("loadeddata", () => { geladen = true; });
+  plaatje.addEventListener("load", () => { geladen = true; });
   film.addEventListener("error", () => { fout.style.display = "block"; });
+  plaatje.addEventListener("error", () => { fout.style.display = "block"; });
+  film.addEventListener("ended", sluit);
+  knop.addEventListener("click", start);
+  terug.addEventListener("click", sluit);
+
+  // ----- opnieuw beginnen -----
+  function opnieuw() { stap = 0; bewaar(); toon(true); }
+  el("opnieuw").addEventListener("click", opnieuw);
+
+  // 3x snel tikken op het versienummer = opnieuw beginnen (voor de organisator)
+  let tikken = 0, tikTimer = null;
+  el("versie").addEventListener("click", () => {
+    tikken++;
+    clearTimeout(tikTimer);
+    tikTimer = setTimeout(() => { tikken = 0; }, 800);
+    if (tikken >= 3) { tikken = 0; opnieuw(); }
+  });
+
+  toon(true);
 </script>
 </body>
 </html>
