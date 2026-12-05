@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Versie 1.3 (Sinterklaas pakjesavond, opdrachten + foutdiagnose) - 2026-12-05 12:40 -->
+<!-- Versie 1.4 (Sinterklaas pakjesavond, opdrachten + video herhalen) - 2026-12-05 12:55 -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -209,14 +209,15 @@
 
 <script>
   // ====== Instellingen ======
-  const VERSIE = "1.3";
-  const TIJDSTEMPEL = "2026-12-05 12:40";
+  const VERSIE = "1.4";
+  const TIJDSTEMPEL = "2026-12-05 12:55";
 
   // Zet de bestanden in dezelfde map als index.html.
   // type: "video" of "image". Voor opdracht 3 kun je ook een video nemen:
   //   { type: "video", bestand: "video3.mp4" }
+  // herhaal: true = de video blijft herhalen tot het kind op "Verder" drukt.
   const OPDRACHTEN = [
-    { titel: "Opdracht 1", tekst: "Druk op de gouden knop!",            type: "video", bestand: "Sint Video_00106.mp4" },
+    { titel: "Opdracht 1", tekst: "Druk op de gouden knop!",            type: "video", bestand: "video1.mp4", herhaal: true },
     { titel: "Opdracht 2", tekst: "Druk op de knop en kijk wat je ziet!", type: "image", bestand: "image1.jpg" },
     { titel: "Opdracht 3", tekst: "Nog één keer op de knop drukken!",   type: "image", bestand: "image3.jpg" }
   ];
@@ -310,6 +311,7 @@
 
     if (o.type === "video") {
       plaatje.removeAttribute("src");
+      film.loop = !!o.herhaal;
       film.src = o.bestand;
       speler.classList.add("is-video");
     } else {
